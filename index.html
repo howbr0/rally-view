@@ -1,20 +1,32 @@
 <!doctype html>
 <html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Rally Room · 羽球複盤</title><link rel="stylesheet" href="style.css">
+<title>Rally Room · 羽球複盤</title><link rel="stylesheet" href="style.css?v=3">
 <header><b><i></i> RALLY ROOM</b><button hidden id="out">登出</button></header>
 <main>
 <form id="gate">
 <svg viewBox="0 0 420 200" aria-hidden="true"><g fill="none" stroke="#789782" stroke-width="1.4"><path d="M26 210 120 24H300L394 210M38 185H382M70 122H350M80 102H340M108 48H312M140 24 64 206M280 24 356 206M210 24V102M210 122V200"/><path stroke="#e1fa79" stroke-width="4" d="M63 112H357"/><path d="M120 154Q183 -24 280 74" stroke="#eff9df" stroke-dasharray="4 6"/></g><circle cx="280" cy="74" r="7" fill="#e1fa79"/></svg>
-<small>PRIVATE SESSION　/　02</small><h1>雙打複盤室</h1><p>輸入個人密碼，查看精華與動作分析。</p>
+<small>PRIVATE SESSION　/　03</small><h1>雙打複盤室</h1><p>輸入個人密碼，查看精華與動作分析。</p>
 <input aria-label="個人密碼" placeholder="個人密碼" type="password" autocomplete="current-password" required id="pass"><button class="go">進入球場　↗</button><p id="msg" role="status"></p>
 </form>
-<section hidden id="room"><nav></nav>
+<section hidden id="room"><div id="modes"><button id="individual" aria-pressed="true">個人複盤</button><button id="distribution" aria-pressed="false">拍數分布與回放</button></div>
+<section id="review"><nav></nav>
 <div class="grid"><article>
 <small id="meta"></small><h2 id="title"></h2>
 <video controls playsinline muted preload="auto"></video>
 <div id="bar"><button id="key">慢看關鍵動作</button><button id="again">重播</button><button id="loop" aria-pressed="false">循環</button><select aria-label="播放速度"><option>0.25</option><option>0.5</option><option>0.75</option><option selected>1</option></select> ×</div>
+<div id="steps"><button id="prev">‹ 上一段</button><button id="freeze">焦點定格</button><button id="next">下一段 ›</button></div>
 <p id="status" role="status"></p><div id="notes"></div></article>
-<aside><small id="shirt"></small><h2 id="who"></h2><p>前兩段為本次新增。時間標記對應原片。</p><div id="clips"></div><div id="bio"></div></aside></div>
-<footer>第二輯　/　4 支原片・10 段無聲剪輯・每人 5 段分析<br>依<a href="https://goforone365.com/academy/player-level" rel="noreferrer" target="_blank">台灣羽球推廣協會 1–18 級分級參考</a>粗估。樣本有限，未完整測試各種球路，信心偏低，僅供練習參考。</footer></section></main>
-<script src="app.js?v=2"></script></html>
+<aside><small id="shirt"></small><h2 id="who"></h2><p>新片排在最前面。時間標記對應原片。</p><div id="clips"></div><div id="bio"></div></aside></div>
+</section>
+<section id="matches" hidden>
+<div class="summary"><h2>對打拍數分布</h2><select id="sources" aria-label="選擇原片"><option value="">全部原片</option></select></div>
+<p id="total"></p><div id="histogram"></div>
+<div class="grid"><article><h3 id="caption"></h3><video id="match" controls muted playsinline preload="auto"></video>
+<div class="row"><button id="backward">上一球</button><button id="half" aria-pressed="false">半速</button><button id="forward">下一球</button></div><p id="loading" role="status"></p>
+<p>發球算第 1 拍，雙方每次觸球各算 1 拍。同一球的不同視角只計一次。時間為原片剪輯起點，含前後緩衝。</p>
+<p>按揮拍、球路與聲音估計區間。遮擋、遠側小球及鄰場聲音可能造成誤差。只統計能辨識起訖的回合，片頭片尾截斷或起訖不明的部分不列入。</p></article>
+<aside><small id="range"></small><div id="rallyList"></div></aside></div></section>
+<footer>第三輯　/　<span id="stats"></span><br>依<a href="https://goforone365.com/academy/player-level" rel="noreferrer" target="_blank">台灣羽球推廣協會 1–18 級分級參考</a>粗估。樣本有限，未完整測試各種球路，信心偏低，僅供練習參考。</footer></section></main>
+<script src="app.js?v=3"></script></html>
+
