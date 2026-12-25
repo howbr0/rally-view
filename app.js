@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s),v=$('video'),sub=crypto.subtle
 const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
 const openBox=(key,a)=>sub.decrypt({name:'AES-GCM',iv:a.slice(0,12)},key,a.slice(12))
 const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(Math.floor(n%60)).padStart(2,'0')
-let active=0,url,focusTime,coach=null,skeleton=true
+let active=0,url,focusTime,coach=null
 const still=matchMedia('(prefers-reduced-motion:reduce)')
 $('#out').onclick=()=>location.reload()
 $('#gate').onsubmit=async e=>{
@@ -40,15 +40,17 @@ $('#gate').onsubmit=async e=>{
  $('#who').textContent=p.name+'　'+p.level+' 級'
  $('#shirt').textContent=p.shirt+'　/　程度暫估'
  notes('#bio',[['優勢',p.plus],['優先調整',p.focus],['估級依據',p.why],['下次練球',p.drill]])
- async function clip(j){
+ // Every clip opens on the original footage at normal speed; the corrections appear once skeleton coaching is chosen.
+ async function clip(j,skeleton=false){
  const seq=++active
  const [id,at,title,obs,cue,tip]=p.clips[j], [num,start]=id.split('-')
  coach=skeleton?tip:null
  focusTime=skeleton?tip.t:at-Number(start)
  $('#play').classList.toggle('coach',skeleton)
  $('#skeleton').setAttribute('aria-pressed',skeleton);$('#original').setAttribute('aria-pressed',!skeleton)
- $('#skeleton').onclick=()=>{skeleton=true;clip(j)}
- $('#original').onclick=()=>{skeleton=false;clip(j)}
+ $('#skeleton').onclick=()=>clip(j,true)
+ $('#original').onclick=()=>clip(j)
+ $('select').value='1'
  $('#nowTag').textContent=tip.good?'做得好':'現在'
  $('#fixTag').textContent=tip.good?'再進一步':'改成'
  $('#tips').classList.toggle('good',!!tip.good)

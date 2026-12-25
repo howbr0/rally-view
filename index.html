@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Rally Room · 羽球複盤</title><link rel="stylesheet" href="style.css?v=5">
+<title>Rally Room · 羽球複盤</title><link rel="stylesheet" href="style.css?v=6">
 <header><b><i></i> RALLY ROOM</b><button hidden id="out">登出</button></header>
 <main>
 <form id="gate">
@@ -13,8 +13,8 @@
 <section id="review"><nav></nav>
 <div class="grid"><article>
 <small id="meta"></small><h2 id="title"></h2>
-<div id="view"><button id="skeleton" aria-pressed="true">骨架指導</button><button id="original" aria-pressed="false">原畫面</button></div>
-<div id="play" class="coach"><div><video controls playsinline muted preload="auto"></video>
+<div id="view"><button id="original" aria-pressed="true">原畫面</button><button id="skeleton" aria-pressed="false">骨架指導</button></div>
+<div id="play"><div><video controls playsinline muted preload="auto"></video>
 <p id="legend"><b class="r"></b>持拍側　<b class="l"></b>另一側　<b class="g"></b>目標位置</p></div>
 <dl id="tips"><div class="now"><dt id="nowTag">現在</dt><dd id="now"></dd></div><div class="fix"><dt id="fixTag">改成</dt><dd id="fix"></dd></div><div class="do"><dt>怎麼練</dt><dd id="practice"></dd></div></dl></div>
 <div id="bar"><button id="key">慢看關鍵動作</button><button id="again">重播</button><button id="loop" aria-pressed="false">循環</button><select aria-label="播放速度"><option>0.25</option><option>0.5</option><option>0.75</option><option selected>1</option></select> ×</div>
@@ -32,5 +32,5 @@
 <p>10 拍以上都已逐拍核對。清單上寫出拍數的是人工數過，標「估計」的只依揮拍、球路與聲音推估，可能有誤差。只統計能辨識起訖的回合。</p></article>
 <aside><small id="range"></small><div id="rallyList"></div></aside></div></section>
 <footer>第四輯　/　<span id="stats"></span><br>依<a href="https://goforone365.com/academy/player-level" rel="noreferrer" target="_blank">台灣羽球推廣協會 1–18 級分級參考</a>粗估。樣本有限，未完整測試各種球路，信心偏低，僅供練習參考。骨架由單一鏡頭估算，角度是平面近似值，綠色虛線是示意姿勢。</footer></section></main>
-<script src="app.js?v=5"></script></html>
+<script src="app.js?v=6"></script></html>
 
