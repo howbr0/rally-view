@@ -10,7 +10,7 @@ $('#gate').onsubmit=async e=>{
  $('.go').disabled=true
  $('#msg').textContent='解密中…'
  try{
- const resp=await fetch('vault.json',{cache:'no-store'})
+ const resp=await fetch('vault.json?v=2',{cache:'no-store'})
  if(!resp.ok)throw Error()
  const {slots,salt,data}=await resp.json()
  const raw=await sub.importKey('raw',new TextEncoder().encode($('#pass').value.trim()),'PBKDF2',false,['deriveKey'])
