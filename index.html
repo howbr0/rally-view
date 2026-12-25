@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Rally Room · 羽球複盤</title><link rel="stylesheet" href="style.css">
+<header><b><i></i> RALLY ROOM</b><button hidden id="out">登出</button></header>
+<main>
+<form id="gate">
+<svg viewBox="0 0 420 200" aria-hidden="true"><g fill="none" stroke="#789782" stroke-width="1.4"><path d="M26 210 120 24H300L394 210M38 185H382M70 122H350M80 102H340M108 48H312M140 24 64 206M280 24 356 206M210 24V102M210 122V200"/><path stroke="#e1fa79" stroke-width="4" d="M63 112H357"/><path d="M120 154Q183 -24 280 74" stroke="#eff9df" stroke-dasharray="4 6"/></g><circle cx="280" cy="74" r="7" fill="#e1fa79"/></svg>
+<small>PRIVATE SESSION　/　01</small><h1>雙打複盤室</h1><p>輸入個人密碼，查看精華與動作分析。</p>
+<input aria-label="個人密碼" placeholder="個人密碼" type="password" autocomplete="current-password" required id="pass"><button class="go">進入球場　↗</button><p id="msg" role="status"></p>
+</form>
+<section hidden id="room"><nav></nav>
+<div class="grid"><article>
+<small id="meta"></small><h2 id="title"></h2>
+<video controls playsinline muted preload="auto"></video>
+<div id="bar"><button id="key">慢看關鍵動作</button><button id="again">重播</button><button id="loop" aria-pressed="false">循環</button><select aria-label="播放速度"><option>0.25</option><option>0.5</option><option>0.75</option><option selected>1</option></select> ×</div>
+<p id="status" role="status"></p><div id="notes"></div></article>
+<aside><small id="shirt"></small><h2 id="who"></h2><div id="clips"></div><div id="bio"></div></aside></div>
+<footer>第一輯　/　3 支原片・6 段無聲剪輯・4 人視角<br>依<a href="https://goforone365.com/academy/player-level" rel="noreferrer" target="_blank">台灣羽球推廣協會 1–18 級分級參考</a>粗估。樣本有限，未完整測試各種球路，信心偏低，僅供練習參考。</footer></section></main>
+<script src="app.js"></script></html>
